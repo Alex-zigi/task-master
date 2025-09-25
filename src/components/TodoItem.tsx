@@ -10,10 +10,16 @@ interface Props {
 export const TodoItem: React.FC<Props> = ({ todo, onToggle, onDelete }) => {
     return (
         <li className="todo-item">
-            <span className={todo.done ? 'done' : ''} onClick={() => onToggle(todo.id)}>
-                {todo.text}
-            </span>
-            <button onClick={() => onDelete(todo.id)}>✕</button>
+            <div className="todo-content">
+                <input
+                    type="checkbox"
+                    checked={todo.done}
+                    onChange={() => onToggle(todo.id)}
+                />
+                <span className={todo.done ? 'done' : ''}>{todo.text}</span>
+            </div>
+
+            <button className="delete-btn" onClick={() => onDelete(todo.id)}>✕</button>
         </li>
     )
 }
